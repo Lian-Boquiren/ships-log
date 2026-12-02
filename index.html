@@ -24,9 +24,9 @@
   }
   *{box-sizing:border-box;}
   html,body{margin:0;padding:0;}
-  [contenteditable="true"]{ cursor:text; transition:background .15s; }
-  [contenteditable="true"]:hover{ background:#F5E7C4; border-radius:2px; }
-  [contenteditable="true"]:focus{
+  []{ cursor:text; transition:background .15s; }
+  []:hover{ background:#F5E7C4; border-radius:2px; }
+  []:focus{
     outline:2px dashed var(--brass); outline-offset:3px;
     background:#F0DFAF; border-radius:2px;
   }
@@ -266,8 +266,8 @@
   .manifest-value{
     padding:14px 16px; font-size:.94rem; line-height:1.6; color:#26221B; background:#FFFFFF;
   }
-  .manifest-value[contenteditable="true"]{ outline:none; }
-  .manifest-value[contenteditable="true"]:focus{ background:rgba(199,154,62,0.08); }
+  .manifest-value[]{ outline:none; }
+  .manifest-value[]:focus{ background:rgba(199,154,62,0.08); }
   .manifest-value:empty::before{ content: attr(data-placeholder); color:#8b8270; font-style:italic; }
 
   @media (max-width:640px){
@@ -362,8 +362,8 @@
   .footer-col p, .footer-col div{
     color:var(--parchment-dark); font-size:.85rem; line-height:1.7; font-family:'Lora', serif;
   }
-  .footer-col p[contenteditable="true"]{ outline:none; padding:2px 4px; border-radius:2px; }
-  .footer-col p[contenteditable="true"]:focus{ background:rgba(199,154,62,0.08); }
+  .footer-col p[]{ outline:none; padding:2px 4px; border-radius:2px; }
+  .footer-col p[]:focus{ background:rgba(199,154,62,0.08); }
   .footer-social{ display:flex; gap:10px; margin-top:6px; }
   .footer-social a{
     width:32px; height:32px; border-radius:50%; border:1px solid var(--brass-dim);
@@ -412,6 +412,69 @@
   }
   .post-add-photo:hover{ background:rgba(46,92,122,0.08); }
   .post-footer-btns{ display:flex; justify-content:space-between; margin-top:20px; flex-wrap:wrap; gap:12px; }
+
+  /* ---------- read-only final version ---------- */
+  .placeholder-box, .manifest-value{ cursor:default; }
+  .harbor-cta{ text-align:center; margin-top:34px; display:flex; flex-direction:column; align-items:center; gap:16px; }
+  .harbor-cta-text{
+    background:rgba(199,154,62,0.14); border:2px dashed var(--brass); color:var(--brass);
+    font-family:'Courier Prime', monospace; font-weight:700; font-size:clamp(.85rem,2.6vw,1.05rem);
+    letter-spacing:.06em; line-height:1.5; padding:16px 22px; border-radius:6px; cursor:pointer; max-width:640px;
+    animation:ctaPulse 2.2s ease-in-out infinite;
+  }
+  .harbor-cta-text:hover{ background:var(--brass); color:var(--deep-sea); }
+  @keyframes ctaPulse{ 0%,100%{ box-shadow:0 0 0 0 rgba(199,154,62,.0);} 50%{ box-shadow:0 0 22px 4px rgba(199,154,62,.45);} }
+
+  .harbor-view{ padding:50px 20px 100px; max-width:1000px; margin:0 auto; }
+  .harbor-instructions{ margin-top:18px !important; font-weight:400; font-style:italic; }
+  .treasure-map-wrap{ margin:10px auto 40px; max-width:960px; filter:drop-shadow(0 14px 28px rgba(0,0,0,.55)); }
+  .treasure-map{ width:100%; height:auto; display:block; }
+  .xmark{ cursor:pointer; outline:none; }
+  .xmark .xshape line{ stroke:#a31f12; stroke-width:9; stroke-linecap:round; transition:stroke .2s; }
+  .xmark .num{ font-family:'Playfair Display', serif; font-weight:700; font-size:24px; fill:#5a3a14; }
+  .xmark:hover .xshape, .xmark:focus .xshape{ transform:scale(1.25); }
+  .xmark .xshape{ transition:transform .2s; transform-box:fill-box; transform-origin:center; }
+  .xmark:hover .xshape line, .xmark:focus .xshape line{ stroke:#d6341f; }
+  .xmark.opened .xshape line{ stroke:#6b4a22; opacity:.7; }
+
+  .anchors-down{ max-width:760px; margin:0 auto 40px; text-align:center; }
+  .anchors-down h3{ font-family:'Cormorant Garamond', serif; font-style:italic; font-weight:600; color:var(--brass); font-size:2rem; margin:0 0 16px; }
+  .anchors-down p{ color:var(--parchment); line-height:1.8; font-size:1rem; margin:0 0 16px; }
+
+  .meme-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:18px; align-items:start; margin:0 auto 34px; max-width:900px; }
+  .meme-frame{ background:var(--foam); padding:10px; border:2px solid var(--brass-dim); border-radius:3px; box-shadow:0 6px 16px rgba(0,0,0,.4); }
+  .meme-frame img{ display:block; width:100%; height:auto; pointer-events:none; user-select:none; -webkit-user-drag:none; }
+  .signoff{ text-align:center; color:var(--parchment-dark); font-style:italic; max-width:640px; margin:0 auto 30px; line-height:1.7; }
+  .harbor-nav{ text-align:center; }
+
+  .letter-overlay{
+    position:fixed; inset:0; z-index:200; display:none; align-items:center; justify-content:center;
+    background:rgba(6,12,20,.78); padding:18px; backdrop-filter:blur(2px);
+  }
+  .letter-overlay.open{ display:flex; animation:fadein .3s ease; }
+  .letter-scroll{
+    position:relative; width:100%; max-width:720px; max-height:90vh; overflow-y:auto;
+    padding:46px 40px 40px; color:#3a2410;
+    background:
+      radial-gradient(ellipse at 20% 15%, rgba(255,240,200,.55), transparent 55%),
+      radial-gradient(ellipse at 85% 90%, rgba(120,70,20,.35), transparent 60%),
+      linear-gradient(135deg,#dcbb80,#c79d5c 55%,#d3ae6d);
+    border-radius:6px; box-shadow:0 0 0 3px #8a5d28 inset, 0 0 60px rgba(0,0,0,.7), inset 0 0 70px rgba(90,50,10,.55);
+  }
+  .letter-close{
+    position:sticky; top:0; float:right; margin:-26px -22px 0 0; width:40px; height:40px; border-radius:50%;
+    border:2px solid #5a3a14; background:#e8cf9a; color:#5a3a14; font-size:1.2rem; font-weight:700; cursor:pointer; z-index:2;
+  }
+  .letter-close:hover{ background:#a31f12; color:#fff; border-color:#a31f12; }
+  .letter-seal{ text-align:center; font-size:1.6rem; color:#8a5d28; margin-bottom:4px; }
+  .letter-scroll h3{ font-family:'Cormorant Garamond', serif; font-style:italic; font-weight:600; font-size:clamp(1.7rem,5vw,2.3rem); text-align:center; margin:0 0 20px; color:#4a2a0c; }
+  .letter-body p{ font-family:'Lora', serif; line-height:1.8; font-size:1.02rem; margin:0 0 16px; text-align:left; }
+  .letter-sign{ text-align:right; font-family:'Cormorant Garamond', serif; font-style:italic; font-size:1.25rem; color:#4a2a0c; margin-top:10px; }
+  @media (max-width:560px){
+    .letter-scroll{ padding:42px 22px 28px; }
+    .meme-grid{ gap:10px; }
+    .meme-frame{ padding:6px; }
+  }
 </style>
 </head>
 <body>
@@ -427,7 +490,7 @@
   <nav>
     <button data-view="title" class="active">Title Page</button>
     <button data-view="map">Voyage Map</button>
-    <button data-view="portfolio">Portfolio</button>
+    <button data-view="harbor">Harbor</button>
   </nav>
 </header>
 
@@ -447,9 +510,9 @@
       <path d="M20 100 L100 88 L180 100 L100 112 Z" fill="#C79A3E" opacity=".55"/>
       <circle cx="100" cy="100" r="5" fill="#F8F5EC"/>
     </svg>
-    <div class="eyebrow" contenteditable="true">In partial fulfillment · PHYS 50</div>
-    <div class="ships-log-script" contenteditable="true">Ship's Log</div>
-    <h1 contenteditable="true">Sailing Through Physical Concepts</h1>
+    <div class="eyebrow">In partial fulfillment · PHYS 50</div>
+    <div class="ships-log-script">Ship's Log</div>
+    <h1>Sailing Through Physical Concepts</h1>
     <div class="scroll-hint">&#9660; scroll to read the entries below &#9660;</div>
   </div>
 
@@ -458,15 +521,15 @@
       <div class="stack">
         <div>
           <div class="log-heading">Welcome Aboard</div>
-          <p contenteditable="true"><strong>Welcome aboard!</strong> This ship's log contains all records of my journey through the raging currents of Physics. As I set sail on my learning voyage, I kindly invite you to follow the route I took to understand new concepts and information that I encountered.</p>
+          <p><strong>Welcome aboard!</strong> This ship's log contains all records of my journey through the raging currents of Physics. As I set sail on my learning voyage, I kindly invite you to follow the route I took to understand new concepts and information that I encountered.</p>
         </div>
         <div>
           <div class="log-heading">Why I Chose This Title</div>
-          <p contenteditable="true">I chose <em>"Ship's Log: Sailing Through Physical Concepts"</em> because my learning journey in physics can be compared to a ship sailing the ocean. The waters aren't always calm. Sometimes you have to push through storms and hardships to keep moving forward. This journal, then, is a compilation of everything I've learned along my physics voyage.</p>
+          <p>I chose <em>"Ship's Log: Sailing Through Physical Concepts"</em> because my learning journey in physics can be compared to a ship sailing the ocean. The waters aren't always calm. Sometimes you have to push through storms and hardships to keep moving forward. This journal, then, is a compilation of everything I've learned along my physics voyage.</p>
         </div>
         <div>
           <div class="log-heading">What's Inside This Log</div>
-          <p contenteditable="true">Each stop on the voyage map is a <strong>port</strong>, one topic from our course guide. Every port holds my notes on the concept, a KWLSF manifest (what I <strong>K</strong>new, <strong>W</strong>anted to know, <strong>L</strong>earned, <strong>S</strong>uggest, and how I'm <strong>F</strong>eeling that week), and any media I gathered along the way.</p>
+          <p>Each stop on the voyage map is a <strong>port</strong>, one topic from our course guide. Every port holds my notes on the concept, a KWLSF manifest (what I <strong>K</strong>new, <strong>W</strong>anted to know, <strong>L</strong>earned, <strong>S</strong>uggest, and how I'm <strong>F</strong>eeling that week), and any media I gathered along the way.</p>
         </div>
       </div>
     </div>
@@ -488,8 +551,9 @@
       <div class="port-line"></div>
       <div class="port-list" id="port-list"></div>
     </div>
-    <div class="add-port-wrap">
-      <button class="btn" onclick="addPort()">+ Add Port (New Topic)</button>
+    <div class="harbor-cta">
+      <button type="button" class="harbor-cta-text" onclick="showView('harbor')">&#129517; VOYAGE NOT COMPLETE YET! CLICK HERE TO CONTINUE TO THE CAPTAIN'S FINAL REFLECTION &#129517;</button>
+      <button class="btn" onclick="showView('harbor')">Set Sail for the Harbor &#8594;</button>
     </div>
   </div>
 </section>
@@ -504,8 +568,7 @@
 
     <div class="content-block">
       <h4>Log Entry</h4>
-      <div class="placeholder-box" id="port-notes" contenteditable="true" data-placeholder="Write your notes here: definitions, concept explanations, diagrams, embedded videos, or anything you want your reader to understand about this topic."></div>
-      <button class="btn-small" onclick="insertImage(this)">+ Insert Image</button>
+      <div class="placeholder-box" id="port-notes" data-placeholder="Write your notes here: definitions, concept explanations, diagrams, embedded videos, or anything you want your reader to understand about this topic."></div>
     </div>
 
     <div class="content-block">
@@ -513,31 +576,30 @@
       <div class="manifest">
         <div class="manifest-row">
           <div class="manifest-label">K <small>Know</small></div>
-          <div class="manifest-value" id="kwlsf-k" contenteditable="true" data-placeholder="What did you already know before this topic?"></div>
+          <div class="manifest-value" id="kwlsf-k" data-placeholder="What did you already know before this topic?"></div>
         </div>
         <div class="manifest-row">
           <div class="manifest-label">W <small>Want</small></div>
-          <div class="manifest-value" id="kwlsf-w" contenteditable="true" data-placeholder="What did you want to know?"></div>
+          <div class="manifest-value" id="kwlsf-w" data-placeholder="What did you want to know?"></div>
         </div>
         <div class="manifest-row">
           <div class="manifest-label">L <small>Learned</small></div>
-          <div class="manifest-value" id="kwlsf-l" contenteditable="true" data-placeholder="What did you learn?"></div>
+          <div class="manifest-value" id="kwlsf-l" data-placeholder="What did you learn?"></div>
         </div>
         <div class="manifest-row">
           <div class="manifest-label">S <small>Suggest</small></div>
-          <div class="manifest-value" id="kwlsf-s" contenteditable="true" data-placeholder="What do you suggest — for yourself, your classmates, or your teacher?"></div>
+          <div class="manifest-value" id="kwlsf-s" data-placeholder="What do you suggest — for yourself, your classmates, or your teacher?"></div>
         </div>
         <div class="manifest-row">
           <div class="manifest-label">F <small>Feeling</small></div>
-          <div class="manifest-value" id="kwlsf-f" contenteditable="true" data-placeholder="How are you feeling this week in PHYS 50?"></div>
+          <div class="manifest-value" id="kwlsf-f" data-placeholder="How are you feeling this week in PHYS 50?"></div>
         </div>
       </div>
     </div>
 
     <div class="content-block">
       <h4>Captain's Reflection</h4>
-      <div class="placeholder-box" id="port-reflection" contenteditable="true" data-placeholder="A few sentences on how this topic connects to the rest of your voyage, or to your life outside class."></div>
-      <button class="btn-small" onclick="insertImage(this)">+ Insert Image</button>
+      <div class="placeholder-box" id="port-reflection" data-placeholder="A few sentences on how this topic connects to the rest of your voyage, or to your life outside class."></div>
     </div>
 
     <div class="port-nav-btns">
@@ -550,51 +612,117 @@
   </div>
 </section>
 
-<!-- ================= PORTFOLIO (BLOG INDEX) ================= -->
-<section class="view" id="view-portfolio">
-  <div class="portfolio-view">
+<!-- ================= HARBOR (3RD TAB) ================= -->
+<section class="view" id="view-harbor">
+  <div class="harbor-view">
     <div class="portfolio-intro">
-      <h2><img class="header-decor" src="images/portfolio-decor.png" alt="" onerror="this.style.display='none'"><br>The Ship's Collection</h2>
-      <p>A compiled gallery of outputs from the voyage. Click an entry to open it and see every photo with its description.</p>
+      <h2><img class="header-decor" src="images/portfolio-decor.png" alt="" onerror="this.style.display='none'"><br>Where the Tide Finally Rests</h2>
+      <p>After storms, detours, and quiet discoveries, these treasures mark the shore we fought to reach.</p>
+      <p class="harbor-instructions">Welcome, reader! Click each X mark on the map to open a letter from my voyage. Please read them in order, ending with the last X, which holds my final message. After each letter, click the close button (✕) to go back to the map.</p>
     </div>
-    <div class="portfolio-grid" id="portfolio-grid"></div>
-    <div class="add-item-wrap">
-      <button class="btn" onclick="addPortfolioItem()">+ Add Portfolio Entry</button>
+
+    <div class="treasure-map-wrap">
+      <svg class="treasure-map" id="treasure-map" viewBox="0 0 1000 640" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Treasure map with six X marks">
+        <defs>
+          <filter id="paper" x="0" y="0" width="100%" height="100%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.012 0.018" numOctaves="4" seed="7" result="n"/>
+            <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.42  0 0 0 0 0.27  0 0 0 0 0.11  0 0 0 0.55 0" result="stain"/>
+            <feComposite in="stain" in2="SourceGraphic" operator="in"/>
+          </filter>
+          <radialGradient id="vig" cx="50%" cy="50%" r="75%">
+            <stop offset="55%" stop-color="#000" stop-opacity="0"/>
+            <stop offset="100%" stop-color="#4a2a0c" stop-opacity=".6"/>
+          </radialGradient>
+          <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="10"/></filter>
+        </defs>
+        <g filter="url(#rough)">
+          <rect x="14" y="14" width="972" height="612" fill="#d9b87a"/>
+          <rect x="14" y="14" width="972" height="612" fill="#d9b87a" filter="url(#paper)"/>
+          <rect x="14" y="14" width="972" height="612" fill="url(#vig)"/>
+        </g>
+        <rect x="38" y="38" width="924" height="564" fill="none" stroke="#7a5524" stroke-width="2" opacity=".55" stroke-dasharray="2 7" stroke-linecap="round"/>
+        <!-- islands / coastline -->
+        <g fill="#c9a362" stroke="#7a5524" stroke-width="2" opacity=".85">
+          <path d="M70 130 q40 -50 100 -30 q60 20 40 70 q-30 40 -90 30 q-60 -10 -50 -70z"/>
+          <path d="M520 90 q50 -40 110 -10 q40 30 0 60 q-60 30 -100 0 q-30 -25 -10 -50z"/>
+          <path d="M330 560 q70 -50 150 -20 q60 30 20 60 q-90 20 -170 0z"/>
+          <path d="M700 520 q60 -40 130 -10 q60 40 10 75 q-80 20 -140 -20z"/>
+        </g>
+        <g fill="none" stroke="#7a5524" stroke-width="1.5" opacity=".5">
+          <path d="M95 140 q25 -18 55 -8"/><path d="M545 100 q30 -14 60 -2"/><path d="M360 565 q40 -18 90 -6"/><path d="M730 525 q40 -14 80 -2"/>
+        </g>
+        <!-- waves -->
+        <g fill="none" stroke="#7a5524" stroke-width="2" stroke-linecap="round" opacity=".45">
+          <path d="M210 230 q10 -12 20 0 q10 12 20 0"/><path d="M560 590 q10 -12 20 0 q10 12 20 0"/><path d="M880 330 q10 -12 20 0 q10 12 20 0"/><path d="M150 330 q10 -12 20 0 q10 12 20 0"/><path d="M420 200 q10 -12 20 0 q10 12 20 0"/><path d="M700 130 q10 -12 20 0 q10 12 20 0"/>
+        </g>
+        <!-- dotted route -->
+        <path d="M120 500 C190 470 230 380 290 330 S420 440 470 470 S590 340 640 300 S760 400 790 450 S890 250 880 170" fill="none" stroke="#7a2e12" stroke-width="3" stroke-dasharray="3 11" stroke-linecap="round" opacity=".8"/>
+        <!-- compass rose -->
+        <g transform="translate(110 280)" opacity=".8">
+          <circle r="34" fill="none" stroke="#5a3a14" stroke-width="2"/>
+          <path d="M0 -44 L7 0 L0 44 L-7 0Z" fill="#5a3a14"/>
+          <path d="M-44 0 L0 -6 L44 0 L0 6Z" fill="#5a3a14" opacity=".55"/>
+          <text y="-50" text-anchor="middle" font-family="Playfair Display, serif" font-size="16" font-weight="700" fill="#5a3a14">N</text>
+        </g>
+        <!-- title cartouche -->
+        <text x="500" y="72" text-anchor="middle" font-family="Cormorant Garamond, serif" font-style="italic" font-weight="600" font-size="30" fill="#5a3a14" opacity=".85">Captain Lian’s Voyage</text>
+        <g class="xmark" data-i="0" tabindex="0" role="button" aria-label="Open letter 1: Reaching the Harbor" transform="translate(120 500)"><circle class="hit" r="46" fill="transparent"/><g class="xshape"><line x1="-20" y1="-20" x2="20" y2="20"/><line x1="20" y1="-20" x2="-20" y2="20"/></g><text class="num" y="-34" text-anchor="middle">1</text></g><g class="xmark" data-i="1" tabindex="0" role="button" aria-label="Open letter 2: Seven Ports of Learning" transform="translate(290 330)"><circle class="hit" r="46" fill="transparent"/><g class="xshape"><line x1="-20" y1="-20" x2="20" y2="20"/><line x1="20" y1="-20" x2="-20" y2="20"/></g><text class="num" y="-34" text-anchor="middle">2</text></g><g class="xmark" data-i="2" tabindex="0" role="button" aria-label="Open letter 3: No Sailor Sails Alone" transform="translate(470 470)"><circle class="hit" r="46" fill="transparent"/><g class="xshape"><line x1="-20" y1="-20" x2="20" y2="20"/><line x1="20" y1="-20" x2="-20" y2="20"/></g><text class="num" y="-34" text-anchor="middle">3</text></g><g class="xmark" data-i="3" tabindex="0" role="button" aria-label="Open letter 4: The Constant Tide of Curiosity" transform="translate(640 300)"><circle class="hit" r="46" fill="transparent"/><g class="xshape"><line x1="-20" y1="-20" x2="20" y2="20"/><line x1="20" y1="-20" x2="-20" y2="20"/></g><text class="num" y="-34" text-anchor="middle">4</text></g><g class="xmark" data-i="4" tabindex="0" role="button" aria-label="Open letter 5: What the Voyage Changed in Me" transform="translate(790 450)"><circle class="hit" r="46" fill="transparent"/><g class="xshape"><line x1="-20" y1="-20" x2="20" y2="20"/><line x1="20" y1="-20" x2="-20" y2="20"/></g><text class="num" y="-34" text-anchor="middle">5</text></g><g class="xmark" data-i="5" tabindex="0" role="button" aria-label="Open letter 6: To the Ones Who Kept the Ship Afloat" transform="translate(880 170)"><circle class="hit" r="46" fill="transparent"/><g class="xshape"><line x1="-20" y1="-20" x2="20" y2="20"/><line x1="20" y1="-20" x2="-20" y2="20"/></g><text class="num" y="-34" text-anchor="middle">6</text></g>
+      </svg>
     </div>
+
+    <div class="anchors-down">
+      <h3>Anchors Down</h3>
+      <p>And so, the anchors are down and the voyage has come to an end. I started this journey thinking that physics was only about formulas, but I am leaving the harbor with stories and a new way of seeing the world. The waters were not always calm, but every storm taught me something, and every port gave me a reason to keep going.</p>
+      <p>Before I leave the harbor, I would like to share a few souvenirs from my trip. Since physics sometimes made me laugh, cry, and question everything, here are some memes that sum up my journey. Thank you for sailing with me! ⚓</p>
+    </div>
+
+    <div class="meme-grid">
+      <div class="meme-frame"><img src="images/meme-01-dual-nature.jpg" alt="Physics meme" loading="lazy"></div>
+      <div class="meme-frame"><img src="images/meme-02-newton-colours.jpg" alt="Physics meme" loading="lazy"></div>
+      <div class="meme-frame"><img src="images/meme-03-coulomb-newton.jpg" alt="Physics meme" loading="lazy"></div>
+      <div class="meme-frame"><img src="images/meme-04-newton-apple-stairs.jpg" alt="Physics meme" loading="lazy"></div>
+      <div class="meme-frame"><img src="images/meme-05-polarized-sunglasses.jpg" alt="Physics meme" loading="lazy"></div>
+      <div class="meme-frame"><img src="images/meme-06-first-law-overthinking.jpg" alt="Physics meme" loading="lazy"></div>
+      <div class="meme-frame"><img src="images/meme-07-ships-log-cinderella.jpg" alt="Physics meme" loading="lazy"></div>
+      <div class="meme-frame"><img src="images/meme-08-temperature-tom-jerry.jpg" alt="Physics meme" loading="lazy"></div>
+      <div class="meme-frame"><img src="images/meme-09-drake-charges.jpg" alt="Physics meme" loading="lazy"></div>
+      <div class="meme-frame"><img src="images/meme-10-eratosthenes-cat.jpg" alt="Physics meme" loading="lazy"></div>
+      <div class="meme-frame"><img src="images/meme-11-entropy-cat.jpg" alt="Physics meme" loading="lazy"></div>
+      <div class="meme-frame"><img src="images/meme-12-join-resistance.jpg" alt="Physics meme" loading="lazy"></div>
+      <div class="meme-frame"><img src="images/meme-13-geocentric-heliocentric.jpg" alt="Physics meme" loading="lazy"></div>
+      <div class="meme-frame"><img src="images/meme-14-ptolemy-epicycle.jpg" alt="Physics meme" loading="lazy"></div>
+    </div>
+
+    <p class="signoff">The ship has reached the harbor, and Captain Lian is now conserving energy, as per the law. Log closed.</p>
+
   </div>
 </section>
 
-<!-- ================= PORTFOLIO POST (BLOG DETAIL) ================= -->
-<section class="view" id="view-portfolio-post">
-  <div class="post-view">
-    <div class="post-header">
-      <h2 id="pf-post-title" contenteditable="true"></h2>
-    </div>
-    <div class="post-desc" id="pf-post-desc" contenteditable="true" data-placeholder="Click to write a description for this entry..."></div>
-
-    <div class="post-gallery" id="pf-post-gallery"></div>
-
-    <div class="post-footer-btns">
-      <button class="btn ghost" onclick="closePortfolioPost()">&#8592; Back to Portfolio</button>
-      <button class="btn ghost" onclick="removePortfolioItem()">Remove This Entry</button>
-    </div>
+<!-- Letter overlay -->
+<div class="letter-overlay" id="letter-overlay" aria-hidden="true">
+  <div class="letter-scroll" role="dialog" aria-modal="true" aria-labelledby="letter-title">
+    <button class="letter-close" id="letter-close" aria-label="Close letter">&#10005;</button>
+    <div class="letter-seal">&#9875;</div>
+    <h3 id="letter-title"></h3>
+    <div class="letter-body" id="letter-body"></div>
+    <div class="letter-sign" id="letter-sign"></div>
   </div>
-</section>
+</div>
 
 <footer class="site-footer">
   <div class="footer-grid">
     <div class="footer-col">
       <h5>Ship's Log</h5>
-      <p contenteditable="true">Sailing Through Physical Concepts — a PHYS 50 e-portfolio.</p>
+      <p>Sailing Through Physical Concepts — a PHYS 50 e-portfolio.</p>
     </div>
     <div class="footer-col">
       <h5>Contact the Captain</h5>
-      <p contenteditable="true">lfboquiren@up.edu.ph</p>
-      <p contenteditable="true">+63 910 447 0357</p>
+      <p>lfboquiren@up.edu.ph</p>
+      <p>+63 910 447 0357</p>
     </div>
     <div class="footer-col">
       <h5>University</h5>
-      <p contenteditable="true">University of the Philippines Los Baños, College, Laguna 4030</p>
+      <p>University of the Philippines Los Baños, College, Laguna 4030</p>
       <div class="footer-social">
         <a href="#" title="Facebook">f</a>
         <a href="#" title="Instagram">ig</a>
@@ -607,8 +735,7 @@
 
 <script>
 /* =========================================================
-   DATA — you can also add/edit everything from the browser
-   using the "+ Add Port" and "+ Add Portfolio Entry" buttons.
+   DATA — read-only final version
    ========================================================= */
 let ports = [
   { title:"Nature of Physics as a Science", blurb:"How science works as a process, and physics as the study of matter and energy.",
@@ -642,7 +769,7 @@ let ports = [
     l:"<div style=\"margin:6px 0 26px;\"><div style=\"text-align:center;margin-bottom:14px;\"><img src=\"images/galileo-crashcourse.jpg\" alt=\"Galileo and the phases of Venus, Crash Course History of Science\" style=\"width:auto;height:auto;max-width:min(100%,560px);max-height:420px;display:block;margin:0 auto;border-radius:2px;border:1px solid var(--brass-dim);\" onerror=\"this.parentElement.style.display='none'\"><span style=\"display:block;font-size:.72rem;color:#6b6252;font-style:italic;margin-top:6px;line-height:1.4;\"><a href=\"https://youtu.be/UdQreBq6MOY?si=9Vr-V-E3kIr9lRsi\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--mid-ocean);\">Image from Crash Course History of Science (YouTube)</a></span></div>Galileo was more than the person who improved the telescope. He was a critical figure in the shift from dogmatic views to the empirical approach. Before him, thinkers in Aristotle’s time believed the Earth was the center of the universe simply because they didn’t feel themselves moving. It was still a good try, since without much data or any telescope, they could only depend on their senses. The telescope was invented in the Netherlands around 1608, but Galileo built a better version and was among the first to use it on the sky. He saw the moons of Jupiter, the phases of Venus, and the craters of the Moon, which supported the heliocentric model. Proving heliocentrism was not easy because of the strong influence of church officials. After he published his <em>Dialogue</em> in 1632, he was placed under house arrest for the rest of his life. Despite this, he did not give up and continued his work until the very end, writing <em>Two New Sciences</em> while confined.<br><br>Galileo’s redirection toward empiricism led to the way we do science today. His habit of testing ideas through measured experiments became the model for the modern scientific method. Today, medicines are tested in laboratory and clinical trials before they are approved, so claims about whether they work or are safe depend on evidence instead of someone’s authority.</div><div style=\"margin:6px 0 26px;\"><div style=\"text-align:center;margin-bottom:14px;\"><img src=\"images/newton-second-law-nasa.png\" alt=\"NASA diagram of Newton’s second law applied to a rocket at liftoff\" style=\"width:auto;height:auto;max-width:min(100%,560px);max-height:420px;display:block;margin:0 auto;border-radius:2px;border:1px solid var(--brass-dim);\" onerror=\"this.parentElement.style.display='none'\"><span style=\"display:block;font-size:.72rem;color:#6b6252;font-style:italic;margin-top:6px;line-height:1.4;\"><a href=\"https://www.grc.nasa.gov/www/k-12/VirtualAero/BottleRocket/airplane/rktalo.html\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--mid-ocean);\">Image from NASA Glenn Research Center</a></span></div>Isaac Newton had a huge impact on science and on how people viewed the world during the 17th century. In his <em>Principia Mathematica</em>, he showed that the same force that pulls an apple to the ground is also the one keeping the Moon in orbit around the Earth, which is actually the first time that earthly and celestial motion were explained by the same laws. This went against the old belief that the heavens followed different rules from the Earth. He also co-invented calculus, which gave physics the tools to describe change and motion precisely. Because of this, the universe was no longer seen as something mysterious but as something that follows mathematical laws that people can observe on their own. His Three Laws of Motion explain how objects move. The first law, which is inertia, says that an object keeps its state of motion unless a net force acts on it. Next, is the law of acceleration (F = ma), that says acceleration depends on the net force and the mass of the object. Lastly, the third law says that every action has an equal and opposite reaction. These laws are useful in real life because they let us predict motion before it happens. A good example is a rocket, since it pushes hot gas downward and the gas pushes the rocket upward with an equal force, and engineers use the second law to calculate how much force the engine must produce to lift its heavy mass off the ground.</div>",
     s:"My suggestion is to continue including demonstrations of actual experiments, like Galileo’s experiment where he rolled a ball down an inclined plane. It was amazing how he thought of using a slope to slow down a falling object so he could measure how its speed changes over time. I’m looking forward to more of these in our class.",
     f:"This week, I was amazed to learn that Newton, Lagrange, and Hamilton all explain motion in different ways but still arrive at the same answers. Newton looked at the forces acting on an object, while Lagrange used energy instead, and Hamilton used the total energy of the system. I was like, wow, how can three different approaches lead to the same result? It also made me realize that there is not just one way to understand nature, and that each scientist built on the ideas of the one before him instead of replacing them like the quote about giants standing on the shoulder of one another to see farther.",
-    reflection:"<div style=\"margin:6px 0 26px;\"><div style=\"text-align:center;margin-bottom:14px;\"><img src=\"images/newtons-cradle.jpg\" alt=\"Newton’s cradle with one swinging steel ball\" style=\"width:auto;height:auto;max-width:min(100%,560px);max-height:420px;display:block;margin:0 auto;border-radius:2px;border:1px solid var(--brass-dim);\" onerror=\"this.parentElement.style.display='none'\"><span style=\"display:block;font-size:.72rem;color:#6b6252;font-style:italic;margin-top:6px;line-height:1.4;\"><a href=\"https://www.sciencing.com/affects-swing-rate-pendulum-8113160/\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--mid-ocean);\">Image from Sciencing</a></span></div><strong>Nothing Is Ever Lost: Law of Conservation</strong><br>A conservation law means that something stays the same over time, even when everything around it is changing. Energy cannot be created or destroyed, it only changes form. A swinging pendulum is a good example, since its energy keeps switching between stored energy and moving energy but the total stays the same. Momentum stays the same when objects collide or push each other, which is why a rocket moves forward when it pushes gas backward. Angular momentum keeps a spinning object spinning, which is why an ice skater spins faster when she pulls her arms in. These laws are important because they help us predict what will happen without tracking every force, and they show that some things</div><div style=\"margin:6px 0 26px;\"><div style=\"text-align:center;margin-bottom:14px;\"><img src=\"images/calculus-blackboard.jpg\" alt=\"Blackboard filled with calculus derivative work\" style=\"width:auto;height:auto;max-width:min(100%,560px);max-height:420px;display:block;margin:0 auto;border-radius:2px;border:1px solid var(--brass-dim);\" onerror=\"this.parentElement.style.display='none'\"><span style=\"display:block;font-size:.72rem;color:#6b6252;font-style:italic;margin-top:6px;line-height:1.4;\"><a href=\"https://www.thoughtco.com/definition-of-calculus-2311607\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--mid-ocean);\">Image from ThoughtCo</a></span></div><strong>The Language of Physics</strong><br>Kinematics describes how things move while dynamics explains why. Kinematics deals with distance and displacement, speed and velocity, and acceleration, while dynamics is about force and how the net force changes an object’s motion. If the forces are balanced, there is no change in motion, but if they are not balanced, the object accelerates. None of these ideas would exist without mathematics, since physics deals with a world that is always changing, and calculus is the language of change. It is what lets us define instantaneous velocity and acceleration. Euler, for example, gave us equations for the motion of fluids and spinning objects, while Laplace used mathematics to show that the solar system is stable over long periods. Mathematics lets us state and predict these changes in a quantified way which is why it is considered the language of physics.</div>" },
+    reflection:"<div style=\"margin:6px 0 26px;\"><div style=\"text-align:center;margin-bottom:14px;\"><img src=\"images/newtons-cradle.jpg\" alt=\"Newton’s cradle with one swinging steel ball\" style=\"width:auto;height:auto;max-width:min(100%,560px);max-height:420px;display:block;margin:0 auto;border-radius:2px;border:1px solid var(--brass-dim);\" onerror=\"this.parentElement.style.display='none'\"><span style=\"display:block;font-size:.72rem;color:#6b6252;font-style:italic;margin-top:6px;line-height:1.4;\"><a href=\"https://www.sciencing.com/affects-swing-rate-pendulum-8113160/\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--mid-ocean);\">Image from Sciencing</a></span></div><strong>Nothing Is Ever Lost: Law of Conservation</strong><br>A conservation law means that something stays the same over time, even when everything around it is changing. Energy cannot be created or destroyed, it only changes form. A swinging pendulum is a good example, since its energy keeps switching between stored energy and moving energy but the total stays the same. Momentum stays the same when objects collide or push each other, which is why a rocket moves forward when it pushes gas backward. Angular momentum keeps a spinning object spinning, which is why an ice skater spins faster when she pulls her arms in. These laws are important because they help us predict what will happen without tracking every force.</div><div style=\"margin:6px 0 26px;\"><div style=\"text-align:center;margin-bottom:14px;\"><img src=\"images/calculus-blackboard.jpg\" alt=\"Blackboard filled with calculus derivative work\" style=\"width:auto;height:auto;max-width:min(100%,560px);max-height:420px;display:block;margin:0 auto;border-radius:2px;border:1px solid var(--brass-dim);\" onerror=\"this.parentElement.style.display='none'\"><span style=\"display:block;font-size:.72rem;color:#6b6252;font-style:italic;margin-top:6px;line-height:1.4;\"><a href=\"https://www.thoughtco.com/definition-of-calculus-2311607\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--mid-ocean);\">Image from ThoughtCo</a></span></div><strong>The Language of Physics</strong><br>Kinematics describes how things move while dynamics explains why. Kinematics deals with distance and displacement, speed and velocity, and acceleration, while dynamics is about force and how the net force changes an object’s motion. If the forces are balanced, there is no change in motion, but if they are not balanced, the object accelerates. None of these ideas would exist without mathematics, since physics deals with a world that is always changing, and calculus is the language of change. It is what lets us define instantaneous velocity and acceleration. Euler, for example, gave us equations for the motion of fluids and spinning objects, while Laplace used mathematics to show that the solar system is stable over long periods. Mathematics lets us state and predict these changes in a quantified way which is why it is considered the language of physics.</div>" },
   { title:"Understanding the Nature and Transformation of Energy", blurb:"The hot mess of thermodynamics: how scientists untangled the true nature of heat.",
     notes:"In this week, we talk about the nature and transformation of energy starting with its history being described as a “hot mess” by Mr. Hank Green in the crash course video that we watched. This is because the history of it was literally messy in a way that the second law was the first to be discovered rather than the first law, caloric law lasted a long time before it was corrected and it wasn’t a neat process overall. Despite this, we are still able to organize and correct the knowledge these scientists worked on. Whether their concept was wrong or correct, it doesn’t matter since all of their contributions are what led to our modern understanding and knowledge of thermodynamics.",
     k:"Initially, I’m already familiar with the laws of thermodynamics, especially the law of conservation which states that energy can’t be created nor destroyed. Aside from that, I was also familiar with basic concepts such as heat flows from a hotter object to a colder one. Another one is that heat and temperature are completely different from each other despite always being affiliated with one another. Heat is what we feel due to the motion of particles while temperature is what we measure.",
@@ -659,15 +786,12 @@ let ports = [
     s:"My suggestion is for us to continue including the videos and PhET simulations, as their visual animations make complex topics like electromagnetism much easier to understand even though they explain it quickly most of the time.",
     f:"I honestly think unifying electricity, magnetism, and light was an interesting journey. Aside from that, I also had fun making the preliminary activity as well as exploring the PhET simulations, which made it easier to visualize how fields interact. Learning about how all their work came together made me realize that behind every scientific equation we study today are real experiments and interactive tools that shaped our understanding of physics, which is very inspiring.",
     reflection:"<div style=\"margin:6px 0 26px;\"><div style=\"text-align:center;margin-bottom:14px;\"><img src=\"images/byjus-electromagnetism.png\" alt=\"Right hand rule and magnetic field lines around a current carrying wire and coil\" style=\"width:auto;height:auto;max-width:min(100%,560px);max-height:420px;display:block;margin:0 auto;border-radius:2px;border:1px solid var(--brass-dim);\" onerror=\"this.parentElement.style.display='none'\"><span style=\"display:block;font-size:.72rem;color:#6b6252;font-style:italic;margin-top:6px;line-height:1.4;\"><a href=\"https://byjus.com/physics/electricity-and-magnetism/\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--mid-ocean);\">Image from BYJU’S</a></span></div><strong>The Messy Beginnings of Separate Forces</strong><br>The history of electromagnetism was far from a neat, linear process, as scientists struggled for a long time to understand these forces separately. It began way back in antiquity with simple observations of static electricity from amber by Thales of Miletus and naturally magnetic lodestones, and for centuries people had no idea how they connected or interacted. Later on, William Gilbert stepped in and really changed the perspective by realizing that the Earth itself is a large magnet while carefully distinguishing electrical attraction from magnetic turning forces. It made me realize that science always starts with simple, curious observations before anything else.</div><div style=\"margin:6px 0 26px;\"><div style=\"text-align:center;margin-bottom:14px;\"><img src=\"images/orsted-faraday.jpg\" alt=\"Portraits of Hans Christian Ørsted and Michael Faraday\" style=\"width:auto;height:auto;max-width:min(100%,560px);max-height:420px;display:block;margin:0 auto;border-radius:2px;border:1px solid var(--brass-dim);\" onerror=\"this.parentElement.style.display='none'\"><span style=\"display:block;font-size:.72rem;color:#6b6252;font-style:italic;margin-top:6px;line-height:1.4;\"><a href=\"https://prezi.com/6h4gxcaubyux/hc-rsted-og-michael-faraday/\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--mid-ocean);\">Image from Prezi</a></span></div><strong>Breakthroughs by Ørsted and Faraday</strong><br>The wall separating electricity and magnetism finally started to crack in 1820 when Hans Christian Ørsted accidentally discovered that electric currents produce magnetic fields, as a compass needle moved near a live wire during a demonstration. Building heavily on this unexpected link, Michael Faraday took it a step further and discovered electromagnetic induction in 1831, proving the reverse concept that a changing magnetic field can induce an electric current. These experiments were vital because they showed that electricity and magnetism can produce one another in an unending loop, slowly bridging the gap between them.</div><div style=\"margin:6px 0 26px;\"><div style=\"text-align:center;margin-bottom:14px;\"><img src=\"images/maxwell-equations.png\" alt=\"Maxwell’s four equations of electromagnetism\" style=\"width:auto;height:auto;max-width:min(100%,560px);max-height:420px;display:block;margin:0 auto;border-radius:2px;border:1px solid var(--brass-dim);\" onerror=\"this.parentElement.style.display='none'\"><span style=\"display:block;font-size:.72rem;color:#6b6252;font-style:italic;margin-top:6px;line-height:1.4;\"><a href=\"https://www.physics.udel.edu/~watson/phys208/maxwell-review.html\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--mid-ocean);\">Image from the University of Delaware</a></span></div><strong>Maxwell’s Grand Synthesis and the Revelation of Light</strong><br>Everything came together when James Clerk Maxwell combined these discoveries into mathematical equations without needing a brand new phenomenon of his own. By calculating the speed of these electric and magnetic fields that propagate themselves through space, Maxwell astonishingly realized that light itself is nothing more than an electromagnetic wave traveling at approximately 3 × 10<sup>8</sup> m/s. Learning about how all these separate puzzles finally clicked together made me realize that behind every scientific law and equation we study today are real human struggles, unexpected accidents, and deep perseverance that shaped our modern understanding of physics.</div>" },
+  {"title": "Understanding the Nature and Propagation of Light", "blurb": "The double life of light: from Newton’s corpuscles to waves and photons.", "notes": "<strong>Understanding the Double Life of Light</strong><br>In relation to our previous journal, where we learned that light is an electromagnetic wave, this week we learned more about what light is and how it travels. We started with Newton’s idea that light is made of tiny particles called “corpuscles.” Then we moved on to the wave theory, which was supported by Young’s double-slit experiment, Fresnel’s work on diffraction, and polarization. But when it seemed like the wave theory was already the answer, it could not explain some things, like the photoelectric effect. This led to the idea that light also comes in small packets of energy called photons, so light acts as both a wave and a particle. Once again, science shows that it can change and correct itself. Overall, this last part of our journey showed me that even something we see every day, like light, took many scientists and many years to understand.", "k": "Before this lesson, I already knew that light travels in a straight line and that it can bounce off surfaces like mirrors, which is called reflection. From our previous topic, I also knew that light is an electromagnetic wave. However, I didn’t know about Fresnel’s work on diffraction, which explains how light can bend around obstacles and helped support the wave theory.", "w": "I wanted to know who Fresnel was and how he explained diffraction. Since I already knew that light travels in a straight line, I was curious how it can also bend around obstacles. I also wanted to understand how his work helped scientists accept that light is a wave, especially since Newton’s particle idea was already well known at that time.", "l": "<div style=\"margin:6px 0 26px;\"><div style=\"text-align:center;margin-bottom:14px;\"><img src=\"images/fiber-optic-cable.jpg\" alt=\"Colorful fiber optic cable with glowing fiber ends\" style=\"width:auto;height:auto;max-width:min(100%,560px);max-height:420px;display:block;margin:0 auto;border-radius:2px;border:1px solid var(--brass-dim);\" onerror=\"this.parentElement.style.display='none'\"><span style=\"display:block;font-size:.72rem;color:#6b6252;font-style:italic;margin-top:6px;line-height:1.4;\"><a href=\"https://ntitechnologies.com/fiber-optic-cable\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--mid-ocean);\">Image from NTI Technologies</a></span></div>Total internal reflection happens when light traveling inside a material, like glass or water, hits the boundary at an angle larger than the critical angle. Instead of passing through, all of the light bounces back inside. This only happens when light is going toward a material where it can travel faster, such as from glass to air. I was amazed that this is what makes fiber optic cables work. Light signals keep bouncing inside very thin glass fibers, so they can carry information over long distances. This helps us use the internet for studying and talking to people who are far away. Doctors also use optical fibers in an endoscope to see inside the body without a large cut.</div><div style=\"margin:6px 0 26px;\"><div style=\"display:flex;gap:18px;justify-content:center;align-items:flex-start;flex-wrap:wrap;margin-bottom:14px;\"><div style=\"flex:1;min-width:200px;max-width:300px;\"><div style=\"text-align:center;\"><img src=\"images/convex-mirror.jpg\" alt=\"Convex mirror in the corner of a supermarket aisle\" style=\"width:auto;height:auto;max-width:min(100%,300px);max-height:420px;display:block;margin:0 auto;border-radius:2px;border:1px solid var(--brass-dim);\" onerror=\"this.parentElement.style.display='none'\"><span style=\"display:block;font-size:.72rem;color:#6b6252;font-style:italic;margin-top:6px;line-height:1.4;\"><a href=\"https://www.dreamstime.com/convex-mirror-corner-supermarket-display-shelf-convex-mirror-corner-supermarket-display-shelf-image353695416\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--mid-ocean);\">Image from Dreamstime</a></span></div></div><div style=\"flex:1;min-width:200px;max-width:300px;\"><div style=\"text-align:center;\"><img src=\"images/dentist-mirror.jpg\" alt=\"Dentist’s mirror inside a mouth\" style=\"width:auto;height:auto;max-width:min(100%,300px);max-height:420px;display:block;margin:0 auto;border-radius:2px;border:1px solid var(--brass-dim);\" onerror=\"this.parentElement.style.display='none'\"><span style=\"display:block;font-size:.72rem;color:#6b6252;font-style:italic;margin-top:6px;line-height:1.4;\"><a href=\"https://www.flipkart.com/myjerry-1-pcs-dental-mouth-mirror-oral-care-hygiene-teeth-cleaning-toolsurgical-plier/p/itm85026ca0f8909\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--mid-ocean);\">Image from Flipkart</a></span></div></div></div>Mirrors are not just for checking how we look, since they are also very useful in our daily lives. Two common curved mirrors are the concave and convex mirrors. A concave mirror curves inward, like the inside of a spoon. When an object is close to it, the object looks bigger. A good example is the mirror used by some dentists, which helps them see small details, like cavities, more clearly. It also lets them check parts of the mouth that are hard to see directly. On the other hand, a convex mirror curves outward, like the back of a spoon. It makes objects look smaller, but it shows a wider area. A good example is the round mirror in convenience stores, usually placed in a high corner. It helps the staff see the aisles and watch over the store even while staying at the counter, which can help prevent theft. Because of this, I realized that the shape of a mirror matters, as each one helps people in a different way po.</div>", "s": "My suggestion for the next batch of physics 50 students is to continue including group activities, like our group discussion on different light topics, since we can learn from our classmates while also understanding our own assigned topic better. Adding simple demonstrations, like using mirrors or a laser pointer to show how light reflects, would make the concepts even clearer.", "f": "This week, I was surprised to learn that light can act as both a wave and a particle. At first, I was like, how can it be two things at once? It was a bit confusing at first, but it became more interesting as I learned how each experiment revealed a different side of light.", "reflection": "<div style=\"margin:6px 0 26px;\"><div style=\"text-align:center;margin-bottom:14px;\"><img src=\"images/wave-particle-duality.jpg\" alt=\"Wave-particle duality video thumbnail featuring Einstein\" style=\"width:auto;height:auto;max-width:min(100%,480px);max-height:360px;display:block;margin:0 auto;border-radius:2px;border:1px solid var(--brass-dim);\" onerror=\"this.parentElement.style.display='none'\"><span style=\"display:block;font-size:.72rem;color:#6b6252;font-style:italic;margin-top:6px;line-height:1.4;\"><a href=\"https://youtu.be/yJXVIlO8Tho?si=URKvZyspV-woeTjx\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--mid-ocean);\">Video from YouTube: Wave-Particle Duality</a></span></div><strong>Particle or Wave?</strong><br>People back then debated about what light really is. Newton believed that it is made of tiny particles called corpuscles that travel in straight lines. It actually made sense, since light bounces off a mirror like a ball off a wall. On the other hand, Huygens believed that light is a wave, like ripples in water. But then, the particle idea would soon face a problem. Young’s double-slit experiment showed many bright and dark lines, which happens when waves overlap. Fresnel also used the wave idea to explain how light bends around obstacles, while polarization gave more support to it. With this, the wave theory became widely accepted. For me, this shows that even a famous scientist’s idea can be challenged by strong evidence.</div><div style=\"margin:6px 0 26px;\">Just when the wave theory seemed to win, it could not explain some things, like the photoelectric effect. If light were only a wave, making it brighter should be enough to free electrons from a metal, but this did not work if its frequency was too low. To explain this, Einstein built on Planck’s idea of energy packets and said that light itself comes in packets called photons. After that, Compton showed that X-rays can collide with electrons like particles. However, the wave theory was not simply thrown away. Light shows both behaviors, which is called wave-particle duality. I realized that sometimes, two ideas are needed to understand one thing po.</div>"},
 ];
 
-let portfolioItems = [
-  { title:"Output 1 — Rename Me", description:"", images:[] },
-  { title:"Output 2 — Rename Me", description:"", images:[] },
-];
+const letters = [{"title": "Reaching the Harbor", "paras": ["When I first set sail on this voyage, I thought physics was mostly about formulas, numbers, and computation, since that was what I experienced in my previous classes. I did not expect that it would take me through myths, stars, motion, heat, magnets, and light. Some parts of the journey were calm, while others felt like strong waves that I had to push through. Now that I have reached the harbor, I can look back and see that each port gave me more than just information. It changed the way I see physics and the world around me."]}, {"title": "Seven Ports of Learning", "paras": ["My voyage began at the first port, where I learned that science is not just a collection of facts but a process. It is done by humans, so it can be questioned, tested, and corrected. This idea of questioning carried me to the second port, where people slowly moved from explaining nature through myths to using observation and reasoning, as the Presocratics, Plato, and Aristotle did. Their ideas about the sky became the starting point of the third port. There, the Earth-centered universe of Ptolemy was replaced by the Sun-centered model of Copernicus, and Kepler showed that planets move in ellipses. But explaining how things move needed evidence. At the fourth port, Galileo’s experiments and Newton’s laws showed me that physics relies on measurement and mathematics, not just on what authorities say.", "These laws also led to the fifth port, which was truly a “hot mess.” Scientists first thought heat was a fluid called caloric, but Rumford and Joule showed that it is a form of energy that can change from one form to another without being lost. Energy then led me to the sixth port, where Ørsted, Faraday, and Maxwell showed that electricity and magnetism are connected, and that light is an electromagnetic wave. Finally, the seventh port asked what light really is. Newton saw it as particles and Young and Fresnel as waves, until Einstein and Compton showed that it behaves as both.", "Looking at all these ports, I also thought about where we stand today in the Philippines. Recent international tests show that Filipino students still struggle in science, and physics can feel hard and scary for many of us. But there is still hope. Ma. Victoria Carpio-Bernido and her husband, Christopher Bernido, both physicists, received the 2010 Ramon Magsaysay Award for improving science and math education in Bohol, showing that nothing is impossible when people work together. Their story shows that good teaching can change how students see physics, and I believe classes like ours, where physics is taught through stories, discussions, and activities, can help more students enjoy it."]}, {"title": "No Sailor Sails Alone", "paras": ["Looking back, I noticed that every port had something in common: no idea in physics came from just one person. Aristotle’s ideas were questioned by Galileo, Ptolemy’s model was replaced by Copernicus and Kepler, and Newton’s laws became the foundation for later work on energy, electricity, and light. Even ideas that were later proven wrong, like caloric or Newton’s corpuscles, still helped scientists ask better questions. This is what I understood from the quote “one giant stands on the shoulders of another and thus sees further and further.” Science is not a straight path, but a continuous process of testing, correcting, and rebuilding. Because of this, I learned that being wrong is not the end of an idea, since it can still lead to a better one."]}, {"title": "The Constant Tide of Curiosity", "paras": ["Another idea that stayed with me is “Nullius in verba,” the motto of the Royal Society, which means “take nobody’s word for it.” I first learned it in our first port, and I saw it again and again in the other ports. Galileo did not simply accept Aristotle’s claim that heavier objects fall faster, so he tested it. Rumford’s cannon-boring experiment and Joule’s paddle wheel challenged the popular belief in caloric. Young’s double-slit experiment and Einstein’s explanation of the photoelectric effect showed that even great scientists like Newton can be corrected by new evidence. For me, this means that we should not believe something just because a famous person or an authority said it, but because it was tested and supported by evidence. It also means that I should question my own ideas, and be ready to change them when the evidence says otherwise."]}, {"title": "What the Voyage Changed in Me", "paras": ["Before this course, I thought physics was only about formulas and computation. In my previous physics classes, the focus was mostly on substituting numbers, so I never really thought about the stories behind the equations. This voyage showed me that physics is also about people, questions, and the ideas that built on each other. Each scientist we studied had a problem to solve, and learning about it made the formulas feel less like random symbols and more like answers to real questions.", "My favorite part was Eratosthenes, and I was really impressed by him. He noticed that at noon on the summer solstice, the sun shone straight down a deep well in Syene, so there was no shadow. At the same time in Alexandria, a vertical stick still made a shadow. Using the angle of that shadow and the distance between the two cities, he estimated the size of the Earth. I was like, was he bored or something? But jokes aside, I was amazed at how curiosity and careful observation took him so far, even without modern technology. It showed me that a simple question like “why is there a shadow here but not there?” can lead to a big discovery. It also made me realize that I do not always need advanced tools to start understanding the world. Sometimes, I only need to notice things and ask why.", "I also learned to be more patient with concepts that confused me, like how electricity and magnetism could produce each other. At first, I did not understand how a current could make a compass needle move, and how a moving magnet could make electricity. But looking at the experiments of Ørsted and Faraday one by one helped me see that they were two sides of the same idea. Because of this, I learned that confusion is not a sign that I cannot understand something. It is just a sign that I need to slow down and look at it step by step."]}, {"title": "To the Ones Who Kept the Ship Afloat", "paras": ["I never knew physics could be this fun. This is the most fun I have had since I started taking physics as a subject. Before this class, I thought physics would only be about difficult formulas and numbers, but this class showed me that it can also be about stories, discoveries, and curiosity. I am really thankful to Dr. Nica Janee Ferrer for making that possible.", "Through this class, I also realized how important it is to build a positive rapport with students. When a teacher is approachable and friendly, students feel more comfortable joining discussions, asking questions, and sharing their ideas, even when they are not sure if they are right. This also helps students focus on the lesson, because they feel welcome in the class instead of afraid of making mistakes. I also appreciated that our suggestions were heard, and that the class was open to feedback.", "When I become a teacher someday, I will take note of this. I want to build a good relationship with my students and be open to their suggestions, so that they feel safe to learn and take part in class.", "I would also like to thank my friends and groupmates for helping me get through this subject. Whether it was studying together, explaining concepts I did not understand, or just sharing the stress, their support made the voyage lighter. I am glad that I did not have to sail through it alone."]}];
 
 let currentPortIndex = null;
-let currentPortfolioIndex = null;
 let activeView = 'title';
 const visited = new Set();
 
@@ -685,7 +809,6 @@ function buildPortList(){
   ports.forEach((p, i) => {
     const row = document.createElement('div');
     row.className = 'port-stop-row';
-
     const openBtn = document.createElement('button');
     openBtn.className = 'port-open' + (visited.has(i) ? ' visited' : '');
     openBtn.innerHTML = `
@@ -696,55 +819,9 @@ function buildPortList(){
         <span class="status">Port ${toRoman(i+1)}</span>
       </div>`;
     openBtn.addEventListener('click', () => openPort(i));
-
-    const actions = document.createElement('div');
-    actions.className = 'port-actions';
-    actions.innerHTML = `<button class="btn-small" data-act="edit">Edit</button>`;
-    actions.querySelector('[data-act="edit"]').addEventListener('click', () => editPort(i));
-
     row.appendChild(openBtn);
-    row.appendChild(actions);
     list.appendChild(row);
   });
-}
-
-function addPort(){
-  const title = prompt("Topic name for this new port:");
-  if(!title) return;
-  const blurb = prompt("One-line description (optional):") || "One-line description of this topic.";
-  ports.push({ title, blurb, notes:"", k:"", w:"", l:"", s:"", f:"", reflection:"" });
-  buildPortList();
-}
-
-function editPort(i){
-  const title = prompt("Edit topic name:", ports[i].title);
-  if(title === null) return;
-  const blurb = prompt("Edit one-line description:", ports[i].blurb);
-  ports[i].title = title || ports[i].title;
-  ports[i].blurb = blurb === null ? ports[i].blurb : blurb;
-  buildPortList();
-  if(currentPortIndex === i){
-    document.getElementById('port-title').textContent = ports[i].title;
-  }
-}
-
-function removePort(i){
-  if(!confirm(`Remove "${ports[i].title}" and everything written in it?`)) return;
-  ports.splice(i,1);
-  visited.clear();
-  buildPortList();
-}
-
-function saveCurrentPort(){
-  if(currentPortIndex === null) return;
-  const p = ports[currentPortIndex];
-  p.notes = document.getElementById('port-notes').innerHTML;
-  p.k = document.getElementById('kwlsf-k').innerHTML;
-  p.w = document.getElementById('kwlsf-w').innerHTML;
-  p.l = document.getElementById('kwlsf-l').innerHTML;
-  p.s = document.getElementById('kwlsf-s').innerHTML;
-  p.f = document.getElementById('kwlsf-f').innerHTML;
-  p.reflection = document.getElementById('port-reflection').innerHTML;
 }
 
 function loadPort(i){
@@ -763,7 +840,6 @@ function loadPort(i){
 }
 
 function openPort(i){
-  saveCurrentPort();
   currentPortIndex = i;
   visited.add(i);
   loadPort(i);
@@ -774,17 +850,14 @@ function openPort(i){
 document.getElementById('prev-port').addEventListener('click', () => { if(currentPortIndex>0) openPort(currentPortIndex-1); });
 document.getElementById('next-port').addEventListener('click', () => { if(currentPortIndex<ports.length-1) openPort(currentPortIndex+1); });
 
-/* ---------------- view switching (saves whatever's open before leaving) ---------------- */
+/* ---------------- view switching ---------------- */
 function showView(name){
-  if(activeView === 'port') saveCurrentPort();
-  if(activeView === 'portfolio-post') savePortfolioPost();
-
+  closeLetter();
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
   document.getElementById('view-' + name).classList.add('active');
   activeView = name;
-
   document.querySelectorAll('.topbar nav button').forEach(b => b.classList.remove('active'));
-  const navName = (name === 'port') ? 'map' : (name === 'portfolio-post' ? 'portfolio' : name);
+  const navName = (name === 'port') ? 'map' : name;
   const navBtn = document.querySelector(`.topbar nav button[data-view="${navName}"]`);
   if(navBtn) navBtn.classList.add('active');
   window.scrollTo({top:0, behavior:'smooth'});
@@ -804,113 +877,38 @@ for(let i=0;i<50;i++){
   starField.appendChild(s);
 }
 
-/* ---------------- image insert inside notes / reflection boxes ---------------- */
-function insertImage(btn){
-  const url = prompt("Paste the image link (URL). If you're hosting on GitHub Pages, upload the photo to an /images folder in your repo and paste its path, e.g. images/photo1.jpg");
-  if(!url) return;
-  const target = btn.previousElementSibling;
-  const img = document.createElement('img');
-  img.src = url;
-  img.alt = "";
-  target.appendChild(img);
+/* ---------------- Treasure map letters ---------------- */
+const overlay = document.getElementById('letter-overlay');
+let lastMark = null;
+
+function openLetter(i, markEl){
+  const L = letters[i];
+  document.getElementById('letter-title').textContent = L.title;
+  document.getElementById('letter-body').innerHTML = L.paras.map(p => `<p>${p}</p>`).join('');
+  document.getElementById('letter-sign').textContent = (i === letters.length - 1) ? '— Captain Lian ⚓' : '';
+  overlay.classList.add('open');
+  overlay.setAttribute('aria-hidden','false');
+  document.querySelector('.letter-scroll').scrollTop = 0;
+  document.body.style.overflow = 'hidden';
+  lastMark = markEl;
+  if(markEl) markEl.classList.add('opened');
 }
-
-/* ---------------- Portfolio (blog-style) ---------------- */
-function buildPortfolioGrid(){
-  const grid = document.getElementById('portfolio-grid');
-  grid.innerHTML = '';
-  portfolioItems.forEach((item, i) => {
-    const card = document.createElement('div');
-    card.className = 'portfolio-card';
-    card.addEventListener('click', () => openPortfolioPost(i));
-
-    const thumbWrap = document.createElement('div');
-    thumbWrap.className = 'thumb-wrap';
-    if(item.images.length){
-      thumbWrap.innerHTML = `<img class="thumb" src="${item.images[0]}" alt="">
-        <span class="thumb-count">${item.images.length} photo${item.images.length>1?'s':''}</span>`;
-    } else {
-      thumbWrap.innerHTML = `<div class="thumb empty">No photos yet — click to open and add some</div>`;
-    }
-    card.appendChild(thumbWrap);
-
-    const body = document.createElement('div');
-    body.className = 'card-body';
-    body.innerHTML = `<h4>${item.title}</h4><div class="desc">${item.description ? item.description.replace(/<[^>]+>/g,'').slice(0,80) : 'No description yet'}</div>`;
-    card.appendChild(body);
-
-    grid.appendChild(card);
-  });
+function closeLetter(){
+  if(!overlay.classList.contains('open')) return;
+  overlay.classList.remove('open');
+  overlay.setAttribute('aria-hidden','true');
+  document.body.style.overflow = '';
+  if(lastMark) lastMark.focus({preventScroll:true});
 }
-
-function addPortfolioItem(){
-  portfolioItems.push({ title:"New Entry — Rename Me", description:"", images:[] });
-  buildPortfolioGrid();
-  openPortfolioPost(portfolioItems.length - 1);
-}
-
-function loadPortfolioPost(i){
-  const item = portfolioItems[i];
-  document.getElementById('pf-post-title').textContent = item.title;
-  document.getElementById('pf-post-desc').innerHTML = item.description;
-  renderPostGallery(item);
-}
-
-function renderPostGallery(item){
-  const gallery = document.getElementById('pf-post-gallery');
-  gallery.innerHTML = '';
-  item.images.forEach((url, idx) => {
-    const ph = document.createElement('div');
-    ph.className = 'post-photo';
-    ph.innerHTML = `<img src="${url}" alt=""><button class="remove-x" title="Remove photo">&times;</button>`;
-    ph.querySelector('.remove-x').addEventListener('click', (e) => {
-      e.stopPropagation();
-      item.images.splice(idx,1);
-      renderPostGallery(item);
-    });
-    gallery.appendChild(ph);
-  });
-  const addTile = document.createElement('div');
-  addTile.className = 'post-add-photo';
-  addTile.textContent = '+ Add Photo';
-  addTile.addEventListener('click', () => {
-    const url = prompt("Paste the image link (URL) or local path, e.g. images/photo1.jpg");
-    if(!url) return;
-    item.images.push(url);
-    renderPostGallery(item);
-  });
-  gallery.appendChild(addTile);
-}
-
-function openPortfolioPost(i){
-  currentPortfolioIndex = i;
-  loadPortfolioPost(i);
-  showView('portfolio-post');
-}
-
-function savePortfolioPost(){
-  if(currentPortfolioIndex === null) return;
-  const item = portfolioItems[currentPortfolioIndex];
-  item.title = document.getElementById('pf-post-title').textContent.trim() || item.title;
-  item.description = document.getElementById('pf-post-desc').innerHTML;
-}
-
-function closePortfolioPost(){
-  showView('portfolio');
-  buildPortfolioGrid();
-}
-
-function removePortfolioItem(){
-  if(!confirm(`Remove "${portfolioItems[currentPortfolioIndex].title}"? This deletes its photos and description.`)) return;
-  portfolioItems.splice(currentPortfolioIndex,1);
-  currentPortfolioIndex = null;
-  activeView = 'portfolio'; // skip the save-on-leave since we just deleted it
-  showView('portfolio');
-  buildPortfolioGrid();
-}
+document.querySelectorAll('.xmark').forEach(m => {
+  m.addEventListener('click', () => openLetter(+m.dataset.i, m));
+  m.addEventListener('keydown', e => { if(e.key==='Enter' || e.key===' '){ e.preventDefault(); openLetter(+m.dataset.i, m); } });
+});
+document.getElementById('letter-close').addEventListener('click', closeLetter);
+overlay.addEventListener('click', e => { if(e.target === overlay) closeLetter(); });
+document.addEventListener('keydown', e => { if(e.key === 'Escape') closeLetter(); });
 
 buildPortList();
-buildPortfolioGrid();
 </script>
 
 </body>
